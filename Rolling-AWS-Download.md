@@ -1,1 +1,0 @@
-The workflow [aws_download](https://github.com/daniel-bogdoll/mcity_data_engine/blob/main/workflows/aws_download.py) downloads large amounts of data between two dates from an AWS S3 bucket in a rolling fashion.
