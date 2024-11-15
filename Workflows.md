@@ -6,9 +6,15 @@ The workflow [aws_download](https://github.com/daniel-bogdoll/mcity_data_engine/
 
 # Data Selection: Unique and Representative Samples
 
+Frame-wise analysis of data with Voxel51
+
 # Data Selection: Pixel-wise Anomaly Detection
 
+Pixel-wise anomaly detection with anomalib  
+
 # Teacher Training
+
+Training teacher model with labeled data  
 
 # Zero Shot Teacher Inference
 
