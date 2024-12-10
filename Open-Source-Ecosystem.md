@@ -4,7 +4,7 @@ The Mcity Data Engine leverages the vast machine learning and computer vision op
 
 ## 🤗 Transformers
 
-## Weights and Biases 
+## Weights and Biases & Tensorboard
 
 ## Anomalib
 
