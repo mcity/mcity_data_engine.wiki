@@ -1,11 +1,12 @@
-The Mcity Data Engine is designed to run in 3 types of environments:
+The Mcity Data Engine is designed to run in three types of environments:
 
 # Local Developer Machine
 
 We run our tests on a developer machine with the following hardware specifications:
 
-* RTX 4090
-* 64 GB of RAM
+* GPU: NVIDIA RTX 4090 (24 GB)
+* CPU: Intel i9-13900K
+* RAM: 64 GB DDR5
 
 The software specifications can be found in the [README](https://github.com/daniel-bogdoll/mcity_data_engine?tab=readme-ov-file#readme).
 
