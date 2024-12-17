@@ -1,4 +1,4 @@
-The Mcity Data Engine leverages the vast machine learning and computer vision open source ecosystem that has evolved over the years. Key building blocks are [Voxel51](https://github.com/voxel51/fiftyone), [🤗 Transformers](https://github.com/huggingface/transformers), [Tensorboard](https://github.com/tensorflow/tensorboard) and [Weights and Biases](https://github.com/wandb/wandb), [Anomalib](https://github.com/openvinotoolkit/anomalib), [Label Studio](https://github.com/HumanSignal/label-studio), [PyTorch](https://github.com/pytorch/pytorch), [pytest](https://github.com/pytest-dev/pytest) and [pdoc](https://github.com/mitmproxy/pdoc).
+The Mcity Data Engine leverages the vast machine learning and computer vision open source ecosystem that has evolved over the years. Key building blocks are [Voxel51](https://github.com/voxel51/fiftyone), [🤗 Transformers](https://github.com/huggingface/transformers), [Tensorboard](https://github.com/tensorflow/tensorboard) and [Weights and Biases](https://github.com/wandb/wandb), [Anomalib](https://github.com/openvinotoolkit/anomalib), [CVAT](https://github.com/cvat-ai/cvat), [PyTorch](https://github.com/pytorch/pytorch), [pytest](https://github.com/pytest-dev/pytest) and [pdoc](https://github.com/mitmproxy/pdoc).
 
 ## Voxel 51
 
@@ -16,9 +16,9 @@ All logging is done with Tensorboard and wrapped by Weights and Biases, so that 
 
 Anomalib is utilized to perform anomaly detection. The concept is to treat a known but desired class as an anomaly. Existing datasets with labels can be separated into a training set that does not include the class (e.g., pedestrians) and an eval set that does. This way, in an unlabeled stream of data, instances of this class might be detect as anomalies.
 
-## Label Studio
+## CVAT
 
-Label studio is used to label datasets.
+CVAT is used to label datasets.
 
 ## PyTorch
 
