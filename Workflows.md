@@ -4,7 +4,7 @@ This page gives an overview of the implemented [workflows](https://github.com/da
 
 The workflow [aws_download](https://github.com/daniel-bogdoll/mcity_data_engine/blob/main/workflows/aws_download.py) downloads large amounts of data between two dates from an AWS S3 bucket in a rolling fashion.
 
-In the context of Mcity data, you first need to connect to your EC2 instance, clone the data engine repository there, and run the following code in the ```mcity_data_engine/cloud``` folder:
+In the context of Mcity data, you first need to connect to an AWS EC2 instance (r5.2x large) , clone the data engine repository there, and run the following code in the ```mcity_data_engine/cloud``` folder:
 
 ```
 python3 -m venv .venv
