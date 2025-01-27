@@ -20,7 +20,7 @@ GitHub: Create a [secret in Github Actions](https://docs.github.com/en/actions/s
 
 ## Mcity Fisheye 2000 (labeled)
 
-This dataset is currently only available internally at Mcity. Download the data with
+The `mcity_fisheye_2000` dataset is currently only available internally at Mcity. Download the data with
 ```
 cd datasets
 scp -r <uniqname>@lighthouse.arc-ts.umich.edu:/nfs/turbo/coe-mcity/tinghanw/midadvrb_2000 .
@@ -28,9 +28,9 @@ scp -r <uniqname>@lighthouse.arc-ts.umich.edu:/nfs/turbo/coe-mcity/tinghanw/mida
 
 If ```images/val``` contains json files, delete them.
 
-## Mcity Fisheye 2100 (labeled)
+## Mcity Fisheye 2100 VRU (labeled)
 
-An extended version of the Mcity Fisheye 2000 dataset that includes 100 additional frames where only vulnerable road users (VRU) were labeled.
+The `mcity_fisheye_2100_vru` dataset is an extended version of the Mcity Fisheye 2000 dataset that includes 100 additional frames where only vulnerable road users (VRU) were labeled.
 
 This dataset is currently only available internally at Mcity. It is located at 
 ```
@@ -39,14 +39,14 @@ This dataset is currently only available internally at Mcity. It is located at
 
 ## Mcity Fisheye 3-Months (unlabeled)
 
-This dataset is currently only available internally at Mcity. It is located at 
+The `mcity_fisheye_3_months` is a small selection of frames within a time period of 3 months. dataset is currently only available internally at Mcity. It is located at 
 ```
 /nfs/turbo/coe-mcity/tinghanw/midadv_swinl_label_veh_0p3_ped_0p3_2023q4_yolov8_format_v2
 ```
 
 ## Mcity Fisheye Rolling (unlabeled)
 
-This Mcity dataset can be generated on a rolling basis based on the provided [AWS download code](https://github.com/mcity/mcity_data_engine/tree/main/cloud). It creates an AWS S3 bucket with all the available data between two dates, downsampled to a requested framerate. Based on the `aws_download` workflow, this data can be downloaded locally, extracted, and made available as a Voxel51 dataset.
+The `annarbor_rolling` Mcity dataset can be generated on a rolling basis based on the provided [AWS download code](https://github.com/mcity/mcity_data_engine/tree/main/cloud). It creates an AWS S3 bucket with all the available data between two dates, downsampled to a requested framerate. Based on the `aws_download` workflow, this data can be downloaded locally, extracted, and made available as a Voxel51 dataset.
 
 This dataset is currently only available internally at Mcity. It is located at 
 ```
@@ -64,7 +64,7 @@ dataset_name = f"annarbor_rolling_{datetime_str}"
 Thus, to load the dataset as part of a workflow, the name in the [datasets.yaml](https://github.com/mcity/mcity_data_engine/blob/main/config/datasets.yaml) needs to be changed accordingly. 
 
 ## Mcity Fisheye Anomalies: Pedestrians
-This dataset is based on the ```Mcity Fisheye 2000 (labeled)``` dataset. It computes the splits newly with a ```train``` split that does not contain any pedestrians, and a ```val``` split which has pedestrians on every frame. This way, pedestrians can be treated as anomalies. It was first designed to evaluate the Anomalib library.
+The `mcity_fisheye_ano_ped` dataset is based on the ```Mcity Fisheye 2000 (labeled)``` dataset. It computes the splits newly with a ```train``` split that does not contain any pedestrians, and a ```val``` split which has pedestrians on every frame. This way, pedestrians can be treated as anomalies. It was first designed to evaluate the Anomalib library.
 
 This dataset is currently only available internally at Mcity. It is located at 
 ```
@@ -73,11 +73,16 @@ This dataset is currently only available internally at Mcity. It is located at
 
 ## Fisheye 8k
 
-This public dataset is provided on Huggingface in the Voxel51 format under [Voxel51/fisheye8k](https://huggingface.co/datasets/Voxel51/fisheye8k). All necessary downloading is performed within the Data Engine itself.
+The `Voxel51/fisheye8k` public dataset is provided on Huggingface in the Voxel51 format under [Voxel51/fisheye8k](https://huggingface.co/datasets/Voxel51/fisheye8k). All necessary downloading is performed within the Data Engine itself.
 
 
-## MARS
-Make sure you have entered your [SSH key at Hugging Face](https://huggingface.co/settings/keys). Download the [MARS](https://ai4ce.github.io/MARS/) dataset with
+## Open MARS
+
+> ⚠️ The loading functions for MARS in [utils/dataset_loader.py](https://github.com/mcity/mcity_data_engine/blob/main/utils/dataset_loader.py) are not yet fully implemented. However, as MARS follows the NuScenes format, the pip environment includes a custom [nuscenes-devkit](https://github.com/mcity/mcity_data_engine/blob/main/requirements.txt) compatible with the other packages, so the environment is prepared to load the dataset. Details on how to load a Nuscenes dataset with Voxel51 can be found in their [Blog](https://voxel51.com/blog/nuscenes-dataset-navigating-the-road-ahead/).
+
+The [Open Mars Dataset](https://ai4ce.github.io/MARS/) is a multimodal autonomous vehicle dataset recorded in Ann Arbor. It consists of the parts `mars_multitraversal` and `mars_multiagent`.
+
+To download it, make sure you have entered your [SSH key at Hugging Face](https://huggingface.co/settings/keys). Download the [MARS](https://ai4ce.github.io/MARS/) dataset with
 
 ```
 sudo apt-get install git-lfs
