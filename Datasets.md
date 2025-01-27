@@ -27,7 +27,7 @@ If ```images/val``` contains json files, delete them.
 
 ## Mcity Fisheye 2100 (labeled)
 
-An extended version of the Mcity Fisheye 2000 dataset that included 100 additional frames where only vulnerable road users (VRU) were labeled.
+An extended version of the Mcity Fisheye 2000 dataset that includes 100 additional frames where only vulnerable road users (VRU) were labeled.
 
 This dataset is currently only available internally at Mcity. It is located at 
 ```
@@ -40,6 +40,25 @@ This dataset is currently only available internally at Mcity. It is located at
 ```
 /nfs/turbo/coe-mcity/tinghanw/midadv_swinl_label_veh_0p3_ped_0p3_2023q4_yolov8_format_v2
 ```
+
+## Mcity Fisheye Rolling (unlabeled)
+
+This Mcity dataset can be generated on a rolling basis based on the provided [AWS download code](https://github.com/mcity/mcity_data_engine/tree/main/cloud). It creates an AWS S3 bucket with all the available data between two dates, downsampled to a requested framerate. Based on the `aws_download` workflow, this data can be downloaded locally, extracted, and made available as a Voxel51 dataset.
+
+This dataset is currently only available internally at Mcity. It is located at 
+```
+/nfs/turbo/coe-mcity/dbogdoll/datasets/dataengine_rolling/<requestes-framerate>
+```
+
+As part of the `aws_download` workflow, the dataset naming scheme is
+
+```
+now = datetime.datetime.now()
+datetime_str = now.strftime("%Y-%m-%d_%H-%M-%S")
+dataset_name = f"annarbor_rolling_{datetime_str}"
+```
+
+Thus, to load the dataset as part of a workflow, the name in the [datasets.yaml](https://github.com/mcity/mcity_data_engine/blob/main/config/datasets.yaml) needs to be changed accordingly. 
 
 ## Mcity Fisheye Anomalies: Pedestrians
 This dataset is based on the ```Mcity Fisheye 2000 (labeled)``` dataset. It computes the splits newly with a ```train``` split that does not contain any pedestrians, and a ```val``` split which has pedestrians on every frame. This way, pedestrians can be treated as anomalies. It was first designed to evaluate the Anomalib library.
