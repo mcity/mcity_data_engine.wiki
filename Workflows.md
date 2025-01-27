@@ -1,6 +1,26 @@
 This page gives an overview of the implemented [workflows](https://github.com/daniel-bogdoll/mcity_data_engine/tree/main/workflows) in the Mcity Data Engine.
 
-# Rolling AWS Downloads
+# How to add a new workflow
+
+In order to implement a new workflow, development should be performed on a new branch:
+
+```
+git checkout -b <workflow-name>
+git push -u origin <workflow-name>
+```
+
+* The functionality of the workflow itself is implemented in a [workflows](https://github.com/mcity/mcity_data_engine/tree/main/workflows)/`<workflow-name>.py` file.
+* All parameters will be in the [config/config.py](https://github.com/mcity/mcity_data_engine/blob/main/config/config.py) file. Here, the `WORKFLOWS` dictionary should be extended with a `<workflow-name>` key.
+* The [main](https://github.com/mcity/mcity_data_engine/blob/main/main.py) function needs to import the workflow. All calls of the functions implemented takes place in a new `def workflow_<workflow-name>():` function. This function is then added to the `execute(self)` function of the `WorkflowExecutor` class
+* Tests for the new workflow should be implemented in a new [tests](https://github.com/mcity/mcity_data_engine/tree/main/tests)/`workflow_<workflow-name>_test.py` file.
+
+Tests can locally be run with `pytest path/to/test_file.py::test_function_name`. They will automatically be called as part of the [Tests & Documentation workflow](https://github.com/mcity/mcity_data_engine/blob/main/.github/workflows/tests_documentation.yml) on GitHub.
+
+After finishing development and testing, a [Pull Request](https://github.com/mcity/mcity_data_engine/pulls) for the branch should be opened and merged.
+
+# Workflows
+
+## Rolling AWS Downloads
 
 The workflow [aws_download](https://github.com/daniel-bogdoll/mcity_data_engine/blob/main/workflows/aws_download.py) downloads large amounts of data between two dates from an AWS S3 bucket in a rolling fashion.
 
@@ -16,18 +36,18 @@ python main.py --start 2023-11-21 --end 2023-11-21 --rate 1
 
 The start, end, and rate inputs are examples here. This looks for data between the given range, downsamples it to the requested framerate, and brings it into a S3 bucket, from where we can download and extract it locally with the data engine.
 
-# Data Selection: Unique and Representative Samples
+## Data Selection: Unique and Representative Samples
 
 Frame-wise analysis of data with Voxel51
 
-# Data Selection: Pixel-wise Anomaly Detection
+## Data Selection: Pixel-wise Anomaly Detection
 
 Pixel-wise anomaly detection with anomalib  
 
-# Teacher Training
+## Teacher Training
 
 Training teacher model with labeled data. The Data Engine leverages models implemented in [Huggingface Transformers](https://github.com/huggingface/transformers) for training and inference. Supported object detection models can be found in the list of supported models for the [AutoModelForObjectDetection](https://huggingface.co/docs/transformers/v4.48.0/en/model_doc/auto#transformers.AutoModelForObjectDetection). All models listed in the [Vision Models](https://huggingface.co/docs/transformers/model_doc/conditional_detr) category which have a [_ForObjectDetection_](https://huggingface.co/docs/transformers/model_doc/conditional_detr#transformers.ConditionalDetrForObjectDetection) section can be utilized. 
 
-# Zero Shot Teacher Inference
+## Zero Shot Teacher Inference
 
-# Data Selection: Ensemble Exploration
+## Data Selection: Ensemble Exploration
