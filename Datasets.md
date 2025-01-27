@@ -2,9 +2,7 @@ This page gives an overview of the available [datasets](https://github.com/mcity
 
 # How to add a new dataset
 
-# Datasets
-
-## Hugging Face Integration
+# Hugging Face Integration
 
 To upload datasets to Hugging Face with Voxel51, load private datasets from Hugging Face, and run the tests successfully, you need to set a [Hugging Face token](https://huggingface.co/docs/hub/en/security-tokens):
 
@@ -14,6 +12,8 @@ HF_TOKEN=<YOUR_HF_TOKEN>
 ```
 
 GitHub: Create a [secret in Github Actions](https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions) with the same name and content as above.
+
+# Datasets
 
 ## Mcity Fisheye 2000 (labeled)
 
@@ -27,15 +27,18 @@ If ```images/val``` contains json files, delete them.
 
 ## Mcity Fisheye 3-Months (unlabeled)
 
-This dataset is currently only available internally at Mcity.
+This dataset is currently only available internally at Mcity. It is located at 
 ```
-cd datasets
-scp -r <uniqname>@lighthouse.arc-ts.umich.edu:/nfs/turbo/coe-mcity/tinghanw/midadv_swinl_label_veh_0p3_ped_0p3_2023q4_yolov8_format_v2 .
+/nfs/turbo/coe-mcity/tinghanw/midadv_swinl_label_veh_0p3_ped_0p3_2023q4_yolov8_format_v2
 ```
 
 ## Mcity Fisheye Anomalies: Pedestrians
-This dataset is currently only available internally at Mcity. It is based on the ```Mcity Fisheye 2000 (labeled)``` dataset. It computes the splits newly with a ```train``` split that does not contain any pedestrians, and a ```val``` split which has pedestrians on every frame. This way, pedestrians can be treated as anomalies. It was first designed to evaluate the Anomalib library.
+This dataset is based on the ```Mcity Fisheye 2000 (labeled)``` dataset. It computes the splits newly with a ```train``` split that does not contain any pedestrians, and a ```val``` split which has pedestrians on every frame. This way, pedestrians can be treated as anomalies. It was first designed to evaluate the Anomalib library.
 
+This dataset is currently only available internally at Mcity. It is located at 
+```
+/nfs/turbo/coe-mcity/dbogdoll/datasets/ano_ped
+```
 
 ## Fisheye 8k
 Follow the instructions from the [MoyoG/FishEye8K repository](https://github.com/MoyoG/FishEye8K) to download the dataset. Unzip with
