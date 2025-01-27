@@ -1,6 +1,9 @@
-This page gives an overview of the available [datasets](https://github.com/mcity/mcity_data_engine/blob/main/config/datasets.yaml) in the Mcity Data Engine.
+This page gives an overview of the available [datasets](https://github.com/mcity/mcity_data_engine/blob/main/config/datasets.yaml) in the Mcity Data Engine. The Mcity Data Engine uses [fiftyone](https://github.com/voxel51/fiftyone) by Voxel51 internally to represent datasets. This means that any dataset, once imported, can be used with the Data Engine.
+
+All necessary information to load a dataset is stored in [config/datasets.yaml](https://github.com/mcity/mcity_data_engine/blob/main/config/datasets.yaml) and used by [utils/dataset_loader.py](https://github.com/mcity/mcity_data_engine/blob/main/utils/dataset_loader.py) to load the dataset.
 
 # How to add a new dataset
+
 
 # Hugging Face Integration
 
@@ -69,14 +72,8 @@ This dataset is currently only available internally at Mcity. It is located at
 ```
 
 ## Fisheye 8k
-Follow the instructions from the [MoyoG/FishEye8K repository](https://github.com/MoyoG/FishEye8K) to download the dataset. Unzip with
 
-```
-sudo apt-get install p7zip-full
-7z x Fisheye8K.zip -o./Fisheye8K
-```
-
-Afterwards, delete intermediate folders, such that the ```test``` and ```train``` folders are at the root level of the dataset folder. Scripts are designed for the dataset version ```Fisheye8K_all_including_train&test_update_2024Jan Update.zip```.
+This public dataset is provided on Huggingface in the Voxel51 format under [Voxel51/fisheye8k](https://huggingface.co/datasets/Voxel51/fisheye8k). All necessary downloading is performed within the Data Engine itself.
 
 
 ## MARS
