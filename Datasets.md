@@ -2,10 +2,9 @@ This page gives an overview of the available [datasets](https://github.com/mcity
 
 All necessary information to load a dataset are stored in [config/datasets.yaml](https://github.com/mcity/mcity_data_engine/blob/main/config/datasets.yaml) and used by [utils/dataset_loader.py](https://github.com/mcity/mcity_data_engine/blob/main/utils/dataset_loader.py) to load the dataset.
 
-# How to add a new dataset
+Using a dataset with the engine is done by choosing a name from [datasets.yaml](https://github.com/mcity/mcity_data_engine/blob/main/config/datasets.yaml) and setting it as the `SELECTED_DATASET` variable in the [config.py](https://github.com/mcity/mcity_data_engine/blob/main/config/config.py).
 
-
-# Hugging Face Integration
+**Hugging Face Integration**
 
 To upload datasets to Hugging Face with Voxel51, load private datasets from Hugging Face, and run the tests successfully, you need to set a [Hugging Face token](https://huggingface.co/docs/hub/en/security-tokens):
 
@@ -15,6 +14,13 @@ HF_TOKEN=<YOUR_HF_TOKEN>
 ```
 
 GitHub: Create a [secret in Github Actions](https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions) with the same name and content as above.
+
+# How to add a new dataset
+
+* The dataset needs to be available locally or on [Huggingface in the Voxel51 format](https://docs.voxel51.com/integrations/huggingface.html#loading-datasets-from-the-hub)
+* The config/datasets.yaml file needs to be extended by an entry. Necessary fields are `name` and `load_fct`, and either `local_path` to load a dataset from disk or `hf_dataset_name` to load it from Huggingface.
+* In [utils/dataset_loader.py](https://github.com/mcity/mcity_data_engine/blob/main/utils/dataset_loader.py), a function with the same name as defined by `load_fct` needs to be implemented to load and return the dataset.
+* In [main.py](https://github.com/mcity/mcity_data_engine/blob/main/main.py), the loading function needs to be imported.
 
 # Datasets
 
