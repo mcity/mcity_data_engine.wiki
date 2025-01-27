@@ -25,6 +25,15 @@ scp -r <uniqname>@lighthouse.arc-ts.umich.edu:/nfs/turbo/coe-mcity/tinghanw/mida
 
 If ```images/val``` contains json files, delete them.
 
+## Mcity Fisheye 2100 (labeled)
+
+An extended version of the Mcity Fisheye 2000 dataset that included 100 additional frames where only vulnerable road users (VRU) were labeled.
+
+This dataset is currently only available internally at Mcity. It is located at 
+```
+/nfs/turbo/coe-mcity/dbogdoll/datasets/midadvrb_2100
+```
+
 ## Mcity Fisheye 3-Months (unlabeled)
 
 This dataset is currently only available internally at Mcity. It is located at 
