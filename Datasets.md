@@ -1,6 +1,6 @@
 This page gives an overview of the available [datasets](https://github.com/mcity/mcity_data_engine/blob/main/config/datasets.yaml) in the Mcity Data Engine. The Mcity Data Engine uses [fiftyone](https://github.com/voxel51/fiftyone) by Voxel51 internally to represent datasets. This means that any dataset, once imported, can be used with the Data Engine.
 
-All necessary information to load a dataset is stored in [config/datasets.yaml](https://github.com/mcity/mcity_data_engine/blob/main/config/datasets.yaml) and used by [utils/dataset_loader.py](https://github.com/mcity/mcity_data_engine/blob/main/utils/dataset_loader.py) to load the dataset.
+All necessary information to load a dataset are stored in [config/datasets.yaml](https://github.com/mcity/mcity_data_engine/blob/main/config/datasets.yaml) and used by [utils/dataset_loader.py](https://github.com/mcity/mcity_data_engine/blob/main/utils/dataset_loader.py) to load the dataset.
 
 # How to add a new dataset
 
