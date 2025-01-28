@@ -26,7 +26,7 @@ GitHub: Create a [secret in Github Actions](https://docs.github.com/en/actions/s
 
 ## Public Datasets
 
-### Fisheye 8k
+### FishEye8K
 
 ![image](https://github.com/user-attachments/assets/f85c600b-d487-41ff-b43a-c3d2125bb1e6)
 
