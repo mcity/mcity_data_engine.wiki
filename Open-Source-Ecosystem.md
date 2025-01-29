@@ -1,5 +1,19 @@
 The Mcity Data Engine leverages the vast machine learning and computer vision open source ecosystem that has evolved over the years. Key building blocks are [Voxel51](https://github.com/voxel51/fiftyone), [🤗 Transformers](https://github.com/huggingface/transformers), [Tensorboard](https://github.com/tensorflow/tensorboard) and [Weights and Biases](https://github.com/wandb/wandb), [Anomalib](https://github.com/openvinotoolkit/anomalib), [CVAT](https://github.com/cvat-ai/cvat), [PyTorch](https://github.com/pytorch/pytorch), [pytest](https://github.com/pytest-dev/pytest) and [pdoc](https://github.com/mitmproxy/pdoc).
 
+It is recommended to update the core dependencies regularly:
+
+```
+pip install --upgrade pip
+pip install --upgrade fiftyone transformers datasets huggingface-hub ultralytics wandb
+pip freeze > requirements.txt
+git add requirements.txt
+git commit -m "Updated requirements"
+git push
+```
+
+Every update of the ```requirements.txt``` triggers an additional [test run for Lighthouse builds](https://github.com/mcity/mcity_data_engine/blob/main/.github/workflows/lighthouse_build.yml). In addition to the regular test run, this allows to check if the project is still compatible with the Lighthouse environment.
+
+
 ## Voxel 51
 
 Voxel51 is the dataset-backbone of the Mcity Data Engine. All data processing is based on the data representation by Voxel51, which allows us to perform the same set of processes to arbitrary datasets.
