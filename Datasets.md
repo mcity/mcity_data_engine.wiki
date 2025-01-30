@@ -4,6 +4,8 @@ All necessary information to load a dataset are stored in [config/datasets.yaml]
 
 Using a dataset with the engine is done by choosing a name from [datasets.yaml](https://github.com/mcity/mcity_data_engine/blob/main/config/datasets.yaml) and setting it as the `SELECTED_DATASET` variable in the [config.py](https://github.com/mcity/mcity_data_engine/blob/main/config/config.py).
 
+If a dataset comes with labels, the Data Engine expects them in the field `ground_truth`.
+
 **Hugging Face Integration**
 
 To upload datasets to Hugging Face with Voxel51, load private datasets from Hugging Face, and run the tests successfully, you need to set a [Hugging Face token](https://huggingface.co/docs/hub/en/security-tokens):
