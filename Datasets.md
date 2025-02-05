@@ -11,7 +11,7 @@ The Mcity Data Engine provides an efficient conversion [from a Voxel51 dataset t
 
 # Hugging Face Integration
 
-The Mcity Data Engine provides an efficient conversion [from a Torch dataset to a Hugging Face dataset](https://github.com/mcity/mcity_data_engine/blob/main/utils/data_loader.py) for training and efficient dataset iterations. Hugging Face datasets follow the Voxel51 format with bounding boxes in `top_left_x, top_left_y, w, h` in rel. coordinates between 0 and 1.
+The Mcity Data Engine provides an efficient conversion [from a Torch dataset to a Hugging Face dataset](https://github.com/mcity/mcity_data_engine/blob/main/utils/data_loader.py) for training and efficient dataset iterations. Hugging Face datasets follow the COCO format with bounding boxes in `top_left_x, top_left_y, w, h` in absolute pixel coordinates.
 
 To upload datasets to Hugging Face with Voxel51, load private datasets from Hugging Face, and run the tests successfully, you need to set a [Hugging Face token](https://huggingface.co/docs/hub/en/security-tokens):
 
