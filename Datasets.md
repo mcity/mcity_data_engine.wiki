@@ -4,9 +4,14 @@ All necessary information to load a dataset are stored in [config/datasets.yaml]
 
 Using a dataset with the engine is done by choosing a name from [datasets.yaml](https://github.com/mcity/mcity_data_engine/blob/main/config/datasets.yaml) and setting it as the `SELECTED_DATASET` variable in the [config.py](https://github.com/mcity/mcity_data_engine/blob/main/config/config.py).
 
-If a dataset comes with labels, the Data Engine expects them in the field `ground_truth`.
+If a dataset comes with labels, the Data Engine expects them in the field `ground_truth`. Splits should be defined by sample tags `train`, `val`, or `test`. For training, the Data Engine expects all three splits to be present. We perform some [automatic post-processing](https://github.com/mcity/mcity_data_engine/blob/main/utils/dataset_loader.py) on datasets to help with slight deviations from these expectations. Voxel51 bounding boxes are defined in the format `top_left_x, top_left_y, w, h` in rel. coordinates between 0 and 1.
 
-**Hugging Face Integration**
+# Torch Integration
+The Mcity Data Engine provides an efficient conversion [from a Voxel51 dataset to a Torch dataset](https://github.com/mcity/mcity_data_engine/blob/main/utils/data_loader.py) for training and efficient dataset iterations. Torch datasets follow the COCO format with bounding boxes in `top_left_x, top_left_y, w, h` in absolute pixel coordinates.
+
+# Hugging Face Integration
+
+The Mcity Data Engine provides an efficient conversion [from a Torch dataset to a Hugging Face dataset](https://github.com/mcity/mcity_data_engine/blob/main/utils/data_loader.py) for training and efficient dataset iterations. Hugging Face datasets follow the Voxel51 format with bounding boxes in `top_left_x, top_left_y, w, h` in rel. coordinates between 0 and 1.
 
 To upload datasets to Hugging Face with Voxel51, load private datasets from Hugging Face, and run the tests successfully, you need to set a [Hugging Face token](https://huggingface.co/docs/hub/en/security-tokens):
 
