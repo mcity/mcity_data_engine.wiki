@@ -20,11 +20,15 @@ After finishing development and testing, a [Pull Request](https://github.com/mci
 
 # Workflows
 
-## Rolling AWS Downloads
+## AWS Download
 
-The workflow [aws_download](https://github.com/daniel-bogdoll/mcity_data_engine/blob/main/workflows/aws_download.py) downloads large amounts of data between two dates from an AWS S3 bucket in a rolling fashion.
+The workflow [aws_download](https://github.com/daniel-bogdoll/mcity_data_engine/blob/main/workflows/aws_download.py) is designed to download large amounts of data from an AWS S3 bucket. Since AWS configurations are highly specific, each group needs to implement their own workflow and provide their own set of parameters.
 
-In the context of Mcity data, you first need to connect to an AWS EC2 instance (r5.2x large) , clone the data engine repository there, and run the following code in the ```mcity_data_engine/cloud``` folder:
+For Mcity data, we provide an exemplary implementation. We define a AWS S3 bucket by `bucket` and `prefix`. Since AWS data egress generates cost, the 'test_run' is set to `True` as a default a safety measure. It needs to be set to `False` for an actual download. If more than one workflow are selected, the `selected_dataset_overwrite` parameter makes sure to use the just downloaded AWS dataset for further processing.
+
+After a successful download, the workflow is 
+
+For internal Mcity data, the cloud folder shows an example of how to select data from multiple buckets, filtered by date and subsequently downsampled to a requested frequency. To run it, connect to an AWS EC2 instance (r5.2x large), clone the data engine repository, and run the following code in the ```mcity_data_engine/cloud``` folder:
 
 ```
 python3 -m venv .venv
@@ -34,7 +38,7 @@ pip install -r requirements.txt
 python main.py --start 2023-11-21 --end 2023-11-21 --rate 1
 ```
 
-The start, end, and rate inputs are examples here. This looks for data between the given range, downsamples it to the requested framerate, and brings it into a S3 bucket, from where we can download and extract it locally with the data engine.
+The `start`, `end`, and `rate` inputs are examples. This looks for data between the given range, downsamples it to the requested framerate, and brings it into a S3 bucket, from where it can be downloaded and extract it locally with the `aws_download` workflow.
 
 ## Data Selection: Unique and Representative Samples
 
