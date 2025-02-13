@@ -6,8 +6,6 @@ Before proceeding, ensure you have:
 * A Google account
 * Access to Google Colab (https://colab.research.google.com/)
 * A stable internet connection
-* Create a Weights & Biases auth token : https://wandb.ai/authorize
-* Create a Huggingface auth token: https://huggingface.co/settings/tokens
 
 
 # 3. Step-by-Step Instructions
