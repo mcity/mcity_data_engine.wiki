@@ -1,5 +1,5 @@
 # 1. Introduction
-This manual provides detailed steps for running the Mcity data engine workflow for embedding using opensource Fish Eye 8K camera data using a notebook in Google Colab. 
+This manual provides detailed steps for running the Mcity data engine workflow for embedding using opensource Fish Eye 8K camera data on a Google Colab notebook. 
 
 # 2. Prerequisites
 Before proceeding, ensure you have:
