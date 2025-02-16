@@ -21,7 +21,6 @@ To support private datasets during GitHub Actions, create a [secret in Github Ac
 * The dataset needs to be available locally or on [Huggingface in the Voxel51 format](https://docs.voxel51.com/integrations/huggingface.html#loading-datasets-from-the-hub)
 * The [config/datasets.yaml](https://github.com/mcity/mcity_data_engine/blob/main/config/datasets.yaml) file needs to be extended by an entry. Necessary fields are `name` and `load_fct`, and either `local_path` to load a dataset from disk or `hf_dataset_name` to load it from Huggingface.
 * In [utils/dataset_loader.py](https://github.com/mcity/mcity_data_engine/blob/main/utils/dataset_loader.py), a function with the same name as defined by `load_fct` needs to be implemented to load and return the dataset.
-* In [main.py](https://github.com/mcity/mcity_data_engine/blob/main/main.py), the loading function needs to be imported.
 
 # Datasets
 
