@@ -9,14 +9,12 @@ The Mcity Data Engine provides an efficient conversion [from a Voxel51 dataset t
 
 The Mcity Data Engine provides a conversion [from a Torch dataset to a Hugging Face dataset](https://github.com/mcity/mcity_data_engine/blob/main/utils/data_loader.py) for training and efficient dataset iterations. Hugging Face datasets follow the COCO format with bounding boxes in `top_left_x, top_left_y, w, h` in absolute pixel coordinates.
 
-To upload datasets to Hugging Face with Voxel51, load private datasets from Hugging Face, and run the tests successfully, you need to set a [Hugging Face token](https://huggingface.co/docs/hub/en/security-tokens):
-
-Locally: Create a ```.secrets``` file in the root folder with the following content:
+To upload datasets to Hugging Face with Voxel51, load private datasets from Hugging Face, and run the tests successfully, you need to set a [Hugging Face token](https://huggingface.co/docs/hub/en/security-tokens). For local usage, create a ```.secrets``` file in the root folder with the following content:
 ```
 HF_TOKEN=<YOUR_HF_TOKEN>
 ```
 
-GitHub: Create a [secret in Github Actions](https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions) with the same name and content as above.
+To support private datasets during GitHub Actions, create a [secret in Github Actions](https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions) with the same name and content as above.
 
 # How to add a new dataset
 
