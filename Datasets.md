@@ -3,11 +3,11 @@ This page gives an overview of the available [datasets](https://github.com/mcity
 If a dataset comes with labels, the Data Engine expects them in the field `ground_truth`. Splits should be defined by sample tags `train`, `val`, or `test`. For training, the Data Engine expects all three splits to be present. We perform some [automatic post-processing](https://github.com/mcity/mcity_data_engine/blob/main/utils/dataset_loader.py) on datasets to help with slight deviations from these expectations. Voxel51 bounding boxes are defined in the format `top_left_x, top_left_y, w, h` in rel. coordinates between 0 and 1.
 
 # Torch Integration
-The Mcity Data Engine provides an efficient conversion [from a Voxel51 dataset to a Torch dataset](https://github.com/mcity/mcity_data_engine/blob/main/utils/data_loader.py) for training and efficient dataset iterations. Torch datasets follow the COCO format with bounding boxes in `top_left_x, top_left_y, w, h` in absolute pixel coordinates.
+The Mcity Data Engine provides an efficient conversion [from a Voxel51 dataset to a Torch dataset](https://github.com/mcity/mcity_data_engine/blob/main/utils/data_loader.py) for training and dataset iterations. Torch datasets follow the COCO format with bounding boxes in `top_left_x, top_left_y, w, h` in absolute pixel coordinates.
 
 # Hugging Face Integration
 
-The Mcity Data Engine provides an efficient conversion [from a Torch dataset to a Hugging Face dataset](https://github.com/mcity/mcity_data_engine/blob/main/utils/data_loader.py) for training and efficient dataset iterations. Hugging Face datasets follow the COCO format with bounding boxes in `top_left_x, top_left_y, w, h` in absolute pixel coordinates.
+The Mcity Data Engine provides a conversion [from a Torch dataset to a Hugging Face dataset](https://github.com/mcity/mcity_data_engine/blob/main/utils/data_loader.py) for training and efficient dataset iterations. Hugging Face datasets follow the COCO format with bounding boxes in `top_left_x, top_left_y, w, h` in absolute pixel coordinates.
 
 To upload datasets to Hugging Face with Voxel51, load private datasets from Hugging Face, and run the tests successfully, you need to set a [Hugging Face token](https://huggingface.co/docs/hub/en/security-tokens):
 
