@@ -12,11 +12,11 @@ git push -u origin <workflow-name>
 * The functionality of the workflow itself is implemented in a [workflows](https://github.com/mcity/mcity_data_engine/tree/main/workflows)/`<workflow-name>.py` file.
 * All parameters will be in the [config/config.py](https://github.com/mcity/mcity_data_engine/blob/main/config/config.py) file. Here, the `WORKFLOWS` dictionary should be extended with a `<workflow-name>` key.
 * The [main](https://github.com/mcity/mcity_data_engine/blob/main/main.py) function needs to import the workflow. All calls of the functions implemented takes place in a new `def workflow_<workflow-name>():` function. This function is then added to the `execute(self)` function of the `WorkflowExecutor` class
-* Tests for the new workflow should be implemented in a new [tests](https://github.com/mcity/mcity_data_engine/tree/main/tests)/`workflow_<workflow-name>_test.py` file.
+* Tests for the new workflow should be implemented in a new [test](https://github.com/mcity/mcity_data_engine/tree/main/tests)/`workflow_<workflow-name>_test.py` file. Each test should 1) load a dataset in V51 format from Hugging Face, 2) prepare a run configuration, 3) run the workflow function imported form main.py, and 4) test the results based on fields stored in the V51 dataset.
 
-Tests can locally be run with `pytest path/to/test_file.py::test_function_name`. They will automatically be called as part of the [Tests & Documentation workflow](https://github.com/mcity/mcity_data_engine/blob/main/.github/workflows/tests_documentation.yml) on GitHub.
+Tests can locally be run with `pytest -s path/to/test_file.py::test_function_name`. They will automatically be called as part of the [Tests & Documentation workflow](https://github.com/mcity/mcity_data_engine/blob/main/.github/workflows/tests_documentation.yml) on GitHub for every Pull Request and push or merge to the main branch.
 
-After finishing development and testing, a [Pull Request](https://github.com/mcity/mcity_data_engine/pulls) for the branch should be opened and merged.
+After finishing development and testing, a [Pull Request](https://github.com/mcity/mcity_data_engine/pulls) for the branch needs to be opened and merged, if all tests pass.
 
 # Workflows
 
