@@ -62,7 +62,16 @@ The `anomaly_detection` workflow learns anomaly detection models based on a prov
 
 The workflow `embedding_selection` leverages pre-trained models fom the [Voxel51 Model Zoo](https://docs.voxel51.com/model_zoo/index.html) to generate embeddings. These embeddings are used to compute the relevance of those embeddings, primarily with the help of [Voxel51 Brain](https://docs.voxel51.com/brain.html) functions. The workflow detects both representative and rare embeddings first and then select similar samples to increase the total number of selected images. The workflow can be heavily parameterized to steer the size of the selected subset. An ensemble of embedding models is utilized, each selecting samples. Thus, each sample is also assigned a count how often it was selected by the different embedding models, describing its model-independant relevance.
 
-## Teacher Training
+## Ensemble Selection
+
+- [main.py - workflow_ensemble_selection()](https://github.com/mcity/mcity_data_engine/blob/main/main.py)
+- [config.py - ensemble_selection](https://github.com/mcity/mcity_data_engine/blob/main/config/config.py)
+- [workflows/workflow_ensemble_selection](https://github.com/mcity/mcity_data_engine/blob/main/workflows/ensemble_selection.py)
+- [tests/workflow_ensemble_selection_test](https://github.com/mcity/mcity_data_engine/blob/main/tests/workflow_ensemble_selection_test.py)
+
+The `ensemble_selection` workflow is designed to select samples based on the agreement of pre-trained object detection models. The default config field `pred_zsod_ ` signalizes that the workflow expects predictions of zero-shot object detection models. By changing this prefix, any object detections can be utilized. Based on a list of classes of interest, the workflow selects samples where multiple object detections agree on instances of the selected classes. This way, if a class only occurs rarely but can be detected by an existing object-detection model, these instances can be detected. Samples can also be filtered by the number of instances per sample.
+
+## Auto Labeling
 
 Training teacher model with labeled data. The Data Engine leverages models implemented in [Huggingface Transformers](https://github.com/huggingface/transformers) for training and inference. Supported object detection models can be found in the list of supported models for the [AutoModelForObjectDetection](https://huggingface.co/docs/transformers/v4.48.0/en/model_doc/auto#transformers.AutoModelForObjectDetection). All models listed in the [Vision Models](https://huggingface.co/docs/transformers/model_doc/conditional_detr) category which have a [_ForObjectDetection_](https://huggingface.co/docs/transformers/model_doc/conditional_detr#transformers.ConditionalDetrForObjectDetection) section can be utilized. 
 
