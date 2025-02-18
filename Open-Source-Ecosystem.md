@@ -18,6 +18,8 @@ Every update of the ```requirements.txt``` triggers an additional [test run for 
 
 Voxel51 is the dataset-backbone of the Mcity Data Engine. All data processing is based on the data representation by Voxel51, which allows us to perform the same set of processes to arbitrary datasets.
 
+In case there are issues with MongoDB, the underlying database Voxel51 uses, run ```ps aux | grep mongod``` and ```kill``` the fiftyone process.
+
 ## 🤗 Transformers
 
 Hugging Face Transformers is used to perform training and inference runs with readily available models.
