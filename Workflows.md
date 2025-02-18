@@ -20,15 +20,18 @@ After finishing development and testing, a [Pull Request](https://github.com/mci
 
 # Workflows
 
+The Data Engine is defined through several workflows for different tasks. There are workflows for tasks such as data download, sample selection, model training, manual labeling, or autolabeling.
+
 ## AWS Download
 
-The workflow [aws_download](https://github.com/daniel-bogdoll/mcity_data_engine/blob/main/workflows/aws_download.py) is designed to download large amounts of data from an AWS S3 bucket. Since AWS configurations are highly specific, each group needs to implement their own workflow and provide their own set of parameters.
+- [main.py - workflow_aws_download()](https://github.com/mcity/mcity_data_engine/blob/main/main.py)
+- [workflows/aws_download](https://github.com/daniel-bogdoll/mcity_data_engine/blob/main/workflows/aws_download.py)
+- [tests/workflow_aws_download_test](https://github.com/mcity/mcity_data_engine/blob/main/tests/workflow_aws_download_test.py)
+- [cloud](https://github.com/mcity/mcity_data_engine/tree/main/cloud)
 
-For Mcity data, we provide an exemplary implementation. We define a AWS S3 bucket by `bucket` and `prefix`. Since AWS data egress generates cost, the 'test_run' is set to `True` as a default a safety measure. It needs to be set to `False` for an actual download. If more than one workflow are selected, the `selected_dataset_overwrite` parameter makes sure to use the just downloaded AWS dataset for further processing.
+The workflow `aws_download` is designed to download large amounts of data from an AWS S3 bucket. Since AWS configurations are highly specific, each user needs to implement their own workflow and provide their own set of parameters.
 
-After a successful download, the workflow is 
-
-For internal Mcity data, the cloud folder shows an example of how to select data from multiple buckets, filtered by date and subsequently downsampled to a requested frequency. To run it, connect to an AWS EC2 instance (r5.2x large), clone the data engine repository, and run the following code in the ```mcity_data_engine/cloud``` folder:
+For Mcity data, we provide an exemplary implementation. First, the cloud folder shows an example of how to select data from multiple buckets, filtered by date and subsequently downsampled to a requested frequency. To run it, connect to an AWS EC2 instance (r5.2x large), clone the data engine repository, and run the following code in the ```mcity_data_engine/cloud``` folder:
 
 ```
 python3 -m venv .venv
@@ -38,11 +41,15 @@ pip install -r requirements.txt
 python main.py --start 2023-11-21 --end 2023-11-21 --rate 1
 ```
 
-The `start`, `end`, and `rate` inputs are examples. This looks for data between the given range, downsamples it to the requested framerate, and brings it into a S3 bucket, from where it can be downloaded and extract it locally with the `aws_download` workflow.
+The `start`, `end`, and `rate` inputs are examples. This looks for data between the given range, downsamples it to the requested framerate, and brings it into a single S3 bucket. We define this AWS S3 bucket by `bucket` and `prefix` in the configuration. Since AWS data egress generates cost, the 'test_run' is set to `True` as a default safety measure. It needs to be set to `False` for an actual download. If more than one workflow are selected, the `selected_dataset_overwrite` parameter makes sure to use the just downloaded AWS dataset for further processing. After a successful download, the data is extracted following a V51 dataset format. This way the data can directly be loaded by Voxel51 without further processing.
 
-## Data Selection: Unique and Representative Samples
+## Anomaly Detection
 
-Frame-wise analysis of data with Voxel51
+- [main.py - workflow_anomaly_detection()](https://github.com/mcity/mcity_data_engine/blob/main/main.py)
+- [workflows/anomaly_detection](https://github.com/mcity/mcity_data_engine/blob/main/workflows/anomaly_detection.py)
+- [tests/workflow_anomaly_detection_test](https://github.com/mcity/mcity_data_engine/blob/main/tests/workflow_anomaly_detection_test.py)
+
+The `anomaly_detection` workflow learns anomaly detection models based on a provided normality. The provided models are based on the [Anomalib](https://github.com/openvinotoolkit/anomalib) library and generate pixel-wise anomaly masks during inference. As the models are trained in a label-free fashion, for complex datasets it might be necessary to simplify the data distribution. We provide an exemplary pre-processing pipeline for the Fisheye8K dataset, where we only select data from a single camera. We identify `Truck` as a rare class and exclude all samples with Trucks from the training dataset. During inference, each sample is assigned a pixel-wise anomaly mask and a sample-wise anomaly score.
 
 ## Data Selection: Pixel-wise Anomaly Detection
 
