@@ -22,7 +22,9 @@ Voxel51 provides a [model zoo](https://docs.voxel51.com/model_zoo/models.html) t
 
 ## Ultralytics
 
-Ultralytics provides a [model zoo](https://docs.ultralytics.com/models/) for models of the YOLO family for the task of object detection. These are typically small models suitable for real-time edge inference.
+Ultralytics provides a [model zoo](https://docs.ultralytics.com/models/) for models of the YOLO family for the task of object detection. These are typically small models suitable for real-time edge inference. Subscribing to the [Ultralytics releases](https://github.com/ultralytics/ultralytics/releases/
+) is an easy way to be notified of new models.
+
 
 ## Custom Models
 
