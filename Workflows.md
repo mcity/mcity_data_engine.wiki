@@ -16,7 +16,7 @@ git push -u origin <workflow-name>
 
 Tests can locally be run with `pytest -s path/to/test_file.py::test_function_name`. They will automatically be called as part of the [Tests & Documentation workflow](https://github.com/mcity/mcity_data_engine/blob/main/.github/workflows/tests_documentation.yml) on GitHub for every Pull Request and push or merge to the main branch.
 
-After finishing development and testing, a [Pull Request](https://github.com/mcity/mcity_data_engine/pulls) for the branch needs to be opened and merged, if all tests pass. Once merged int main, the workflow should be added to this Wiki.
+After finishing development and testing, rebase on main with `git rebase main` first. Then, a [Pull Request](https://github.com/mcity/mcity_data_engine/pulls) for the branch needs to be opened and merged, if all tests pass. Once merged int main, the workflow should be added to this Wiki.
 
 # Workflows
 
