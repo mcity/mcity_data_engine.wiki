@@ -1,5 +1,7 @@
 The Mcity Data Engine leverages the vast machine learning and computer vision open source ecosystem that has evolved over the years. Key building blocks are [Voxel51](https://github.com/voxel51/fiftyone), [🤗 Transformers](https://github.com/huggingface/transformers), [Tensorboard](https://github.com/tensorflow/tensorboard) and [Weights and Biases](https://github.com/wandb/wandb), [Anomalib](https://github.com/openvinotoolkit/anomalib), [CVAT](https://github.com/cvat-ai/cvat), [PyTorch](https://github.com/pytorch/pytorch), [pytest](https://github.com/pytest-dev/pytest) and [pdoc](https://github.com/mitmproxy/pdoc).
 
+To contribute to the Mcity Data Engine, knowledge about these tools might be necessary.
+
 It is recommended to update the core dependencies regularly:
 
 ```
