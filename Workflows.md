@@ -25,6 +25,7 @@ The Data Engine is defined through several workflows for different tasks. There 
 ## AWS Download
 
 - [main.py - workflow_aws_download()](https://github.com/mcity/mcity_data_engine/blob/main/main.py)
+- [config. py - aws_download](https://github.com/mcity/mcity_data_engine/blob/main/config/config.py)
 - [workflows/aws_download](https://github.com/daniel-bogdoll/mcity_data_engine/blob/main/workflows/aws_download.py)
 - [tests/workflow_aws_download_test](https://github.com/mcity/mcity_data_engine/blob/main/tests/workflow_aws_download_test.py)
 - [cloud](https://github.com/mcity/mcity_data_engine/tree/main/cloud)
@@ -46,6 +47,7 @@ The `start`, `end`, and `rate` inputs are examples. This looks for data between 
 ## Anomaly Detection
 
 - [main.py - workflow_anomaly_detection()](https://github.com/mcity/mcity_data_engine/blob/main/main.py)
+- [config.py - anomaly_detection](https://github.com/mcity/mcity_data_engine/blob/main/config/config.py)
 - [workflows/anomaly_detection](https://github.com/mcity/mcity_data_engine/blob/main/workflows/anomaly_detection.py)
 - [tests/workflow_anomaly_detection_test](https://github.com/mcity/mcity_data_engine/blob/main/tests/workflow_anomaly_detection_test.py)
 
