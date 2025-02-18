@@ -1,12 +1,13 @@
 # Overview
 
-The Mcity Data Engine supports models from three sources:
+The Mcity Data Engine supports models from four sources:
 
 * [Hugging Face](https://huggingface.co/models?pipeline_tag=object-detection&sort=trending)
+* [Voxel51](https://docs.voxel51.com/model_zoo/models.html)
 * [Ultralytics](https://docs.ultralytics.com/models/)
 * [Custom models](https://github.com/Sense-X/Co-DETR)
 
-This way, models added to both Hugging Face and Ultralytics are automatically supported by the Mcity Data Engine by adding them to the [config](https://github.com/mcity/mcity_data_engine/blob/main/config/config.py). For custom models, we provide an exemplary integration of [Co-DETR](https://github.com/mcity/mcity_data_engine/tree/main/custom_models/CoDETR), encapsulated in a container.
+This way, models added to Hugging Face, Voxel51, and Ultralytics are automatically supported by the Mcity Data Engine by adding them to the [config](https://github.com/mcity/mcity_data_engine/blob/main/config/config.py), as long as their interface does not change. For custom models, we provide an exemplary integration of [Co-DETR](https://github.com/mcity/mcity_data_engine/tree/main/custom_models/CoDETR), encapsulated in a container.
 
 # Model Sources
 
@@ -14,7 +15,14 @@ This way, models added to both Hugging Face and Ultralytics are automatically su
 
 For object detection, the data engine supports Hugging Face (HF) models of the types [AutoModelForObjectDetection](https://huggingface.co/docs/transformers/en/model_doc/auto#transformers.AutoModelForObjectDetection) and [AutoModelForZeroShotObjectDetection](https://huggingface.co/docs/transformers/en/model_doc/auto#transformers.AutoModelForZeroShotObjectDetection). Subscribing to the [Transformer releases](https://github.com/huggingface/transformers/releases) is an easy way to be notified of new models.
 
+## Voxel51
+
+Voxel51 provides a [model zoo](https://docs.voxel51.com/model_zoo/models.html) that is leveraged for embedding models. The Voxel51 [Release Notes](https://docs.voxel51.com/release-notes.html) highlight model additions.
+
+
 ## Ultralytics
+
+Ultralytics provides a [model zoo](https://docs.ultralytics.com/models/) for models of the YOLO family for the task of object detection. These are typically small models suitable for real-time edge inference.
 
 ## Custom Models
 
