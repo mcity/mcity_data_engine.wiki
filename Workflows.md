@@ -16,7 +16,7 @@ git push -u origin <workflow-name>
 
 Tests can locally be run with `pytest -s path/to/test_file.py::test_function_name`. They will automatically be called as part of the [Tests & Documentation workflow](https://github.com/mcity/mcity_data_engine/blob/main/.github/workflows/tests_documentation.yml) on GitHub for every Pull Request and push or merge to the main branch.
 
-After finishing development and testing, a [Pull Request](https://github.com/mcity/mcity_data_engine/pulls) for the branch needs to be opened and merged, if all tests pass.
+After finishing development and testing, a [Pull Request](https://github.com/mcity/mcity_data_engine/pulls) for the branch needs to be opened and merged, if all tests pass. Once merged int main, the workflow should be added to this Wiki.
 
 # Workflows
 
@@ -73,8 +73,14 @@ The `ensemble_selection` workflow is designed to select samples based on the agr
 
 ## Auto Labeling
 
-Training teacher model with labeled data. The Data Engine leverages models implemented in [Huggingface Transformers](https://github.com/huggingface/transformers) for training and inference. Supported object detection models can be found in the list of supported models for the [AutoModelForObjectDetection](https://huggingface.co/docs/transformers/v4.48.0/en/model_doc/auto#transformers.AutoModelForObjectDetection). All models listed in the [Vision Models](https://huggingface.co/docs/transformers/model_doc/conditional_detr) category which have a [_ForObjectDetection_](https://huggingface.co/docs/transformers/model_doc/conditional_detr#transformers.ConditionalDetrForObjectDetection) section can be utilized. 
+- [main.py - workflow_auto_labeling()](https://github.com/mcity/mcity_data_engine/blob/main/main.py)
+- [config.py - auto_labeling](https://github.com/mcity/mcity_data_engine/blob/main/config/config.py)
+- [workflows/workflow_auto_labeling](https://github.com/mcity/mcity_data_engine/blob/main/workflows/auto_labeling.py)
+- [tests/workflow_auto_labeling_test](https://github.com/mcity/mcity_data_engine/blob/main/tests/workflow_auto_labeling_test.py)
+- [custom_models](https://github.com/mcity/mcity_data_engine/tree/main/custom_models)
 
-## Zero Shot Teacher Inference
+The `auto_labeling `workflow is designed to train models and subsequently auto label samples during inference. The Data Engine leverages models implemented in [Huggingface Transformers](https://github.com/huggingface/transformers) for training and inference. Supported object detection models can be found in the list of supported models for the [AutoModelForObjectDetection](https://huggingface.co/docs/transformers/v4.48.0/en/model_doc/auto#transformers.AutoModelForObjectDetection). All models listed in the [Vision Models](https://huggingface.co/docs/transformers/model_doc/conditional_detr) category which have a [_ForObjectDetection_](https://huggingface.co/docs/transformers/model_doc/conditional_detr#transformers.ConditionalDetrForObjectDetection) section can be utilized.
 
-## Data Selection: Ensemble Exploration
+In addition, the Data Engine supports custom model implementations, which is especially relevant in a research context. To support old models, each custom models runs in its own container with either Docker or Singularity. We provide an exemplary integration of [Co-DETR](https://github.com/mcity/mcity_data_engine/tree/main/custom_models/CoDETR), a leading model in object detection. By forking the original repository, minor changes to connect it to the Data Engine are possible. In addition, the provided `Dockerfile` isolated the implementation properly.
+
+## Auto Labeling Zero Shot
