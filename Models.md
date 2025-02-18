@@ -6,7 +6,7 @@ The Mcity Data Engine supports models from three sources:
 * [Ultralytics](https://docs.ultralytics.com/models/)
 * [Custom models](https://github.com/Sense-X/Co-DETR)
 
-This way, models added to both Hugging Face and Ultralytics are automatically supported by the Mcity Data Engine. For custom models, we provide an exemplary integration of [Co-DETR](https://github.com/mcity/mcity_data_engine/tree/main/custom_models/CoDETR), encapsulated in a container.
+This way, models added to both Hugging Face and Ultralytics are automatically supported by the Mcity Data Engine by adding them to the [config](https://github.com/mcity/mcity_data_engine/blob/main/config/config.py). For custom models, we provide an exemplary integration of [Co-DETR](https://github.com/mcity/mcity_data_engine/tree/main/custom_models/CoDETR), encapsulated in a container.
 
 # Model Sources
 
