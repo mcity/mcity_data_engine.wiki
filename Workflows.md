@@ -79,10 +79,21 @@ The `ensemble_selection` workflow is designed to select samples based on the agr
 - [tests/workflow_auto_labeling_test](https://github.com/mcity/mcity_data_engine/blob/main/tests/workflow_auto_labeling_test.py)
 - [custom_models](https://github.com/mcity/mcity_data_engine/tree/main/custom_models)
 
-The `auto_labeling` workflow is designed to train models and subsequently auto label samples during inference. The Data Engine leverages models implemented in [Huggingface Transformers](https://github.com/huggingface/transformers) for training and inference. Supported object detection models can be found in the list of supported models for the [AutoModelForObjectDetection](https://huggingface.co/docs/transformers/v4.48.0/en/model_doc/auto#transformers.AutoModelForObjectDetection). All models listed in the [Vision Models](https://huggingface.co/docs/transformers/model_doc/conditional_detr) category which have a [_ForObjectDetection_](https://huggingface.co/docs/transformers/model_doc/conditional_detr#transformers.ConditionalDetrForObjectDetection) section can be utilized.
+The `auto_labeling` workflow is designed to train models and subsequently auto label samples during inference. The Data Engine primarily leverages models implemented in [Huggingface Transformers](https://github.com/huggingface/transformers) for training and inference. Supported object detection models can be found in the list of supported models for the [AutoModelForObjectDetection](https://huggingface.co/docs/transformers/v4.48.0/en/model_doc/auto#transformers.AutoModelForObjectDetection). All models listed in the [Vision Models](https://huggingface.co/docs/transformers/model_doc/conditional_detr) category which have a [_ForObjectDetection_](https://huggingface.co/docs/transformers/model_doc/conditional_detr#transformers.ConditionalDetrForObjectDetection) section can be utilized.
 
 In addition, the Data Engine supports custom model implementations, which is especially relevant in a research context. To support old models, each custom models runs in its own container with either Docker or Singularity. We provide an exemplary integration of [Co-DETR](https://github.com/mcity/mcity_data_engine/tree/main/custom_models/CoDETR), a leading model in object detection. By forking the original repository, minor changes to connect it to the Data Engine are possible. In addition, the provided `Dockerfile` isolated the implementation properly.
 
 ## Auto Labeling Zero Shot
 
-The `auto_labeling_zero_shot` workflow is ... documentation WORK IN PROGRESS.
+- [main.py - workflow_zero_shot_object_detection()](https://github.com/mcity/mcity_data_engine/blob/main/main.py)
+- [config.py - auto_labeling_zero_shot](https://github.com/mcity/mcity_data_engine/blob/main/config/config.py)
+- [workflows/workflow_auto_labeling](https://github.com/mcity/mcity_data_engine/blob/main/workflows/auto_labeling.py)
+- [tests/workflow_zero_shot_od_test](https://github.com/mcity/mcity_data_engine/blob/main/tests/workflow_zero_shot_od_test.py)
+
+The `zero_shot_object_detection` workflow leverages pre-trained models from [HuggingFace](https://huggingface.co/docs/transformers/en/tasks/zero_shot_object_detection), supporting all [available architectures](https://huggingface.co/docs/transformers/main/en/model_doc/auto#transformers.AutoModelForZeroShotObjectDetection). Given a list of objects of interest, these models generate bounding boxes on images. As these models are slow, the Data Engine provides a multi-processing multi-GPU inference implementation to achieve high GPU utilization over multiple GPUs.
+
+## Manual Labeling
+
+- [labeling](https://github.com/mcity/mcity_data_engine/blob/main/workflows/labeling.ipynb)
+
+The manual `labeling` workflow leverages the results of the data selection workflows to select a subset of data that is of interest for labeling. This data is exported and can be either labeled manually or with one of the `Auto Labeling` workflows subsequently. Manual labeling can be performed with the [CVAT](https://www.cvat.ai/) tool.
