@@ -51,11 +51,16 @@ The `start`, `end`, and `rate` inputs are examples. This looks for data between 
 - [workflows/anomaly_detection](https://github.com/mcity/mcity_data_engine/blob/main/workflows/anomaly_detection.py)
 - [tests/workflow_anomaly_detection_test](https://github.com/mcity/mcity_data_engine/blob/main/tests/workflow_anomaly_detection_test.py)
 
-The `anomaly_detection` workflow learns anomaly detection models based on a provided normality. The provided models are based on the [Anomalib](https://github.com/openvinotoolkit/anomalib) library and generate pixel-wise anomaly masks during inference. As the models are trained in a label-free fashion, for complex datasets it might be necessary to simplify the data distribution. We provide an exemplary pre-processing pipeline for the Fisheye8K dataset, where we only select data from a single camera. We identify `Truck` as a rare class and exclude all samples with Trucks from the training dataset. During inference, each sample is assigned a pixel-wise anomaly mask and a sample-wise anomaly score.
+The `anomaly_detection` workflow learns anomaly detection models based on a provided normality. The provided models are based on the [Anomalib library](https://github.com/openvinotoolkit/anomalib) and generate pixel-wise anomaly masks during inference. As the models are trained in a label-free fashion, for complex datasets it might be necessary to simplify the data distribution. We provide an exemplary pre-processing pipeline for the Fisheye8K dataset, where we only select data from a single camera. We identify `Truck` as a rare class and exclude all samples with Trucks from the training dataset. During inference, each sample is assigned a pixel-wise anomaly mask and a sample-wise anomaly score. In the mode `train`, as defined in the config, the workflow creates a dedicated new dataset for anomaly detection including necessary pre-processing performs inference and evaluation on the val subsplit. In the mode 'inference', a trained model is loaded and used for inference on the provided dataset directly.
 
-## Data Selection: Pixel-wise Anomaly Detection
+## Embedding Selection
 
-Pixel-wise anomaly detection with anomalib  
+- [main.py - workflow_embedding_selection()](https://github.com/mcity/mcity_data_engine/blob/main/main.py)
+- [config.py - embedding_selection](https://github.com/mcity/mcity_data_engine/blob/main/config/config.py)
+- [workflows/workflow_embedding_selection](https://github.com/mcity/mcity_data_engine/blob/main/workflows/embedding_selection.py)
+- [tests/workflow_embedding_selection_test](https://github.com/mcity/mcity_data_engine/blob/main/tests/workflow_embedding_selection_test.py)
+
+The workflow `embedding_selection` leverages pre-trained models fom the [Voxel51 Model Zoo](https://docs.voxel51.com/model_zoo/index.html) to generate embeddings. These embeddings are used to compute the relevance of those embeddings, primarily with the help of [Voxel51 Brain](https://docs.voxel51.com/brain.html) functions. The workflow detects both representative and rare embeddings first and then select similar samples to increase the total number of selected images. The workflow can be heavily parameterized to steer the size of the selected subset. An ensemble of embedding models is utilized, each selecting samples. Thus, each sample is also assigned a count how often it was selected by the different embedding models, describing its model-independant relevance.
 
 ## Teacher Training
 
