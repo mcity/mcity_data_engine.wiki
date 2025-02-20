@@ -6,7 +6,7 @@ Before proceeding, ensure you have:
 * A Google account
 * Access to Google Colab (https://colab.research.google.com/)
 * A stable internet connection
-* Create a Weights & Biases auth token: https://wandb.ai/authorize
+![image](https://github.com/user-attachments/assets/68a5fecd-41ac-42b9-83f9-8c52b8cd96e9)
 
 
 # 3. Step-by-Step Instructions
