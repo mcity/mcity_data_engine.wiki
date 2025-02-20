@@ -22,6 +22,9 @@ Before proceeding, ensure you have:
  
 ![image](https://github.com/user-attachments/assets/a6dd81f0-6066-4f82-a9d1-f4aea7201b89)
 
+![image](https://github.com/user-attachments/assets/3c8c46d8-0545-4dc5-aa7c-09f319aca450)
+
+
 
 ## Step 3: Connecting to Colab
 1. Click the Connect button in the top-right corner.
