@@ -62,3 +62,7 @@ docker run --gpus all --workdir /launch \
   --shm-size=8g \
   dbogdollresearch/codetr:latest train
 ```
+
+Currently supported configurations are [co_deformable_detr/co_deformable_detr_r50_1x_coco.py](https://github.com/daniel-bogdoll/Co-DETR/blob/aedb790a70a676230c52935e4421b13c082c8fc1/projects/configs/co_deformable_detr/co_deformable_detr_r50_1x_coco.py) and [co_dino_vit/co_dino_5scale_vit_large_coco.py](https://github.com/daniel-bogdoll/Co-DETR/blob/aedb790a70a676230c52935e4421b13c082c8fc1/projects/configs/co_dino_vit/co_dino_5scale_vit_large_coco.py). They load from pre-trained weights. Download and place them in `mcity_data_engine/custom_models/CoDETR/Co-DETR/models`:
+- [pretrained_r50_coco.pth](https://drive.google.com/file/d/1Trs9WNPK6NP84nAJeDEQReYthTbMnIA9/view)
+- [pretrained_vitl_coco.pth](https://huggingface.co/zongzhuofan/co-detr-vit-large-coco)
