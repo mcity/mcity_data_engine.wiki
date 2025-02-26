@@ -30,7 +30,13 @@ To support private datasets during GitHub Actions, create a [secret in Github Ac
 
 ![image](https://github.com/user-attachments/assets/f85c600b-d487-41ff-b43a-c3d2125bb1e6)
 
-The `Voxel51/fisheye8k` public dataset is provided on Huggingface in the Voxel51 format under [Voxel51/fisheye8k](https://huggingface.co/datasets/Voxel51/fisheye8k). All necessary downloading is performed within the Data Engine itself.
+The public Fisheye8K dataset consists of 8,000 annotated images with 157K bounding boxes of five object classes. The `Voxel51/fisheye8k` version is provided on Hugging Face in the Voxel51 format under [Voxel51/fisheye8k](https://huggingface.co/datasets/Voxel51/fisheye8k). All necessary downloading is performed within the Data Engine itself.
+
+### SUN RGB-D
+
+![teaser](https://github.com/user-attachments/assets/d49f8d86-480c-4a09-aeae-584eb78f49c0)
+
+The 'SUN RGB-D' public dataset is supported for local loading. After [downloading it manually](https://rgbd.cs.princeton.edu/), the 'local_path' in the [datasets.yaml](https://github.com/mcity/mcity_data_engine/blob/main/config/datasets.yaml) needs to be set accordingly. It contains 10,335 RGB-D images, each of which has a corresponding RGB image, depth image, and camera intrinsics.
 
 ### Open MARS
 
