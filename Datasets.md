@@ -36,7 +36,7 @@ The public Fisheye8K dataset consists of 8,000 annotated images with 157K boundi
 
 ![teaser](https://github.com/user-attachments/assets/d49f8d86-480c-4a09-aeae-584eb78f49c0)
 
-The 'SUN RGB-D' public dataset is supported for local loading. After [downloading it manually](https://rgbd.cs.princeton.edu/), the 'local_path' in the [datasets.yaml](https://github.com/mcity/mcity_data_engine/blob/main/config/datasets.yaml) needs to be set accordingly. It contains 10,335 RGB-D images, each of which has a corresponding RGB image, depth image, and camera intrinsics.
+The 'SUN RGB-D' public dataset is supported for local loading. After [downloading it manually](https://rgbd.cs.princeton.edu/), the `local_path` in the [datasets.yaml](https://github.com/mcity/mcity_data_engine/blob/main/config/datasets.yaml) needs to be set accordingly. It contains 10,335 RGB-D images, each of which has a corresponding RGB image, depth image, and camera intrinsics.
 
 ### Open MARS
 
