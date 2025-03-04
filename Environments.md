@@ -20,6 +20,10 @@ We run the Data Engine on the following hardware specifications:
 * CPU: Intel Xeon Gold 6448Y (64 core)
 * RAM: 128 GB
 
+To use an interactive VS Code session, follow this [Lighthouse Visual Studio Code](https://documentation.its.umich.edu/arc-hpc/open-ondemand/vs-code) tutorial and setup `python/3.11.5`.
+
+
+
 # Weights and Biases Launch
 
 > **Weights and Biases Launch is deprecated**. As an expected [support of SLURM](https://community.wandb.ai/t/slurm-and-launch-agent/6803/4) does not seem to be implemented anytime soon, it was decided to remove the integration from the main branch. If you are interested in how to use WandB Launch, take a look at the [wandb-launch](https://github.com/mcity/mcity_data_engine/tree/wandb-launch) branch.
