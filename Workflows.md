@@ -90,10 +90,20 @@ In addition, the Data Engine supports custom model implementations, which is esp
 - [workflows/workflow_auto_labeling](https://github.com/mcity/mcity_data_engine/blob/main/workflows/auto_labeling.py)
 - [tests/workflow_zero_shot_od_test](https://github.com/mcity/mcity_data_engine/blob/main/tests/workflow_zero_shot_od_test.py)
 
-The `zero_shot_object_detection` workflow leverages pre-trained models from [HuggingFace](https://huggingface.co/docs/transformers/en/tasks/zero_shot_object_detection), supporting all [available architectures](https://huggingface.co/docs/transformers/main/en/model_doc/auto#transformers.AutoModelForZeroShotObjectDetection). Given a list of objects of interest, these models generate bounding boxes on images. As these models are slow, the Data Engine provides a multi-processing multi-GPU inference implementation to achieve high GPU utilization over multiple GPUs.
+The `zero_shot_object_detection` workflow leverages pre-trained models from [HuggingFace](https://huggingface.co/docs/transformers/en/tasks/zero_shot_object_detection), supporting all [available architectures](https://huggingface.co/docs/transformers/main/en/model_doc/auto#transformers.AutoModelForZeroShotObjectDetection). Given a list of objects of interest, these models generate bounding boxes on images. As these models are slow, the Data Engine provides a multi-processing multi-GPU inference implementation to achieve high GPU utilization over multiple GPUs. 
 
 ## Manual Labeling
 
 - [labeling](https://github.com/mcity/mcity_data_engine/blob/main/workflows/labeling.ipynb)
 
 The manual `labeling` workflow leverages the results of the data selection workflows to select a subset of data that is of interest for labeling. This data is exported and can be either labeled manually or with one of the `Auto Labeling` workflows subsequently. Manual labeling can be performed with the [CVAT](https://www.cvat.ai/) tool.
+
+
+## Class Mapping 
+
+- [main.py - workflow_class_mapping()](https://github.com/mcity/mcity_data_engine/blob/main/main.py)
+- [config.py - class_mapping](https://github.com/mcity/mcity_data_engine/blob/main/config/config.py)
+- [workflows/workflow_class_mapping](https://github.com/mcity/mcity_data_engine/blob/main/workflows/class_mapping.py)
+- [tests/workflow_class_mapping_test](https://github.com/mcity/mcity_data_engine/blob/main/tests/workflow_class_mapping_test.py)
+
+The `class_mapping` workflow facilitates alignment of class labels between a source dataset and a more granular target dataset. By leveraging zero-shot image classification models from [HuggingFace](https://huggingface.co/docs/transformers/en/tasks/zero_shot_image_classification), it generates new tags on the detections of the source dataset that can be manually reviewed and adjusted to ensure proper labeling. The system efficiently handles one-to-one mappings where identical classes simply have different names across datasets. This streamlined workflow facilitates working with multiple datasets by easing data preprocessing and ensuring consistent class alignment. Additionally, the workflow supports [all available architectures](https://huggingface.co/docs/transformers/main/en/model_doc/auto#transformers.AutoModelForZeroShotImageClassification) for zero-shot image classification, enhancing flexibility and compatibility with various pre-trained models.
