@@ -107,3 +107,11 @@ The manual `labeling` workflow leverages the results of the data selection workf
 - [tests/workflow_class_mapping_test](https://github.com/mcity/mcity_data_engine/blob/main/tests/workflow_class_mapping_test.py)
 
 The `class_mapping` workflow facilitates alignment of class labels between a source dataset and a more granular target dataset. By leveraging zero-shot image classification models from [HuggingFace](https://huggingface.co/docs/transformers/en/tasks/zero_shot_image_classification), it generates new tags on the detections of the source dataset that can be manually reviewed and adjusted to ensure proper labeling. The system efficiently handles one-to-one mappings where identical classes simply have different names across datasets. This streamlined workflow facilitates working with multiple datasets by easing data preprocessing and ensuring consistent class alignment. Additionally, the workflow supports [all available architectures](https://huggingface.co/docs/transformers/main/en/model_doc/auto#transformers.AutoModelForZeroShotImageClassification) for zero-shot image classification, enhancing flexibility and compatibility with various pre-trained models.
+
+## Data Ingest 
+
+- [config.py - data_ingest](https://github.com/mcity/mcity_data_engine/blob/main/config/config.py)
+- [workflows/workflow_data_ingest](https://github.com/mcity/mcity_data_engine/blob/main/workflows/data_ingest.py)
+- [tests/workflow_data_ingest_test](https://github.com/mcity/mcity_data_engine/blob/main/tests/workflow_data_ingest_test.py)
+
+The data_ingest workflow streamlines the process of converting diverse dataset formats into a standardized FiftyOne dataset compatible with the Mcity Data Engine. It supports videos (MP4, MOV, AVI), raw image folders (JPG, JPEG, PNG), and annotation formats like COCO, YOLO, and CVAT-XML. With built-in format detection, users can directly ingest their data without manual configuration. For video files, the workflow allows users to specify a custom sampling rate (frames per second), making it easy to control dataset size and granularity. The ingested dataset is immediately ready for downstream processing within the Mcity Data Engine pipeline.
